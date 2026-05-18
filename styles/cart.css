@@ -1,0 +1,201 @@
+/* styles/cart.css */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.cart-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.cart-sidebar {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 420px;
+  background: #000;
+  border-left: 1px solid #fff;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.cart-sidebar.open {
+  transform: translateX(0);
+}
+.cart-sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #fff;
+  flex-shrink: 0;
+}
+.cart-sidebar-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+}
+.cart-count {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  opacity: 0.4;
+  margin-left: 0.5rem;
+}
+.cart-close {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: crosshair;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.cart-close:hover { opacity: 1; }
+.cart-sidebar-items {
+  flex: 1;
+  overflow-y: auto;
+}
+.cart-sidebar-items::-webkit-scrollbar { width: 2px; }
+.cart-sidebar-items::-webkit-scrollbar-thumb { background: #333; }
+.cart-sidebar-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 1rem;
+  opacity: 0.3;
+}
+.cart-sidebar-empty-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  letter-spacing: 0.1em;
+}
+.cart-sidebar-empty-text {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.cart-sidebar-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #111;
+  align-items: center;
+}
+.cart-sidebar-item-img {
+  width: 80px;
+  height: 80px;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+.cart-sidebar-item-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.3rem;
+}
+.cart-sidebar-item-price {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+}
+.cart-sidebar-item-remove {
+  background: none;
+  border: none;
+  color: #fff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.5rem;
+  cursor: crosshair;
+  opacity: 0.2;
+  transition: opacity 0.2s;
+  align-self: flex-start;
+}
+.cart-sidebar-item-remove:hover { opacity: 1; }
+.cart-sidebar-footer {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid #fff;
+  flex-shrink: 0;
+}
+.cart-sidebar-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.cart-sidebar-total-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+.cart-sidebar-total-amount {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+}
+.cart-sidebar-checkout {
+  display: block;
+  width: 100%;
+  padding: 1.2rem;
+  background: #fff;
+  color: #000;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  border: none;
+  cursor: crosshair;
+  transition: all 0.2s;
+  margin-bottom: 1rem;
+}
+.cart-sidebar-checkout:hover:not(:disabled) {
+  background: #000;
+  color: #fff;
+  outline: 1px solid #fff;
+}
+.cart-sidebar-checkout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.cart-error {
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  color: #fff;
+  opacity: 0.6;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 0.7rem;
+  margin-bottom: 1rem;
+}
+.cart-sidebar-continue {
+  display: block;
+  text-align: center;
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0.2;
+  transition: opacity 0.2s;
+  background: none;
+  border: none;
+  width: 100%;
+  cursor: crosshair;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.cart-sidebar-continue:hover { opacity: 0.6; }
